@@ -96,7 +96,6 @@ import sources.nixpkgs {
 
     # Add CachyOS kernels as `pkgs.cachyosKernels.linuxPackage-*`.
     # Use `default` overlay instead of `pinned` to use this instance of nixpkgs.
-    # https://github.com/xddxdd/nix-cachyos-kernel#how-to-use-zfs-modules
     # https://github.com/CachyOS/linux-cachyos#cpu-compatibility-check
     sources.nix-cachyos-kernel.overlays.pinned
 

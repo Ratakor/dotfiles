@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 let
   inherit (lib.filesystem) GiB;
 in
@@ -35,7 +35,8 @@ in
         distrobox.enable = true;
       };
       boot = {
-        loader.systemd-boot.enable = true; # switch to lanzaboote?
+        loader.systemd-boot.enable = true; # switch to lanzaboote or limine?
+        kernel = pkgs.cachyosKernels.linuxPackages-cachyos-latest-x86_64-v3;
       };
       # fs.zfs.arcMax = 5 * GiB;
       security = {

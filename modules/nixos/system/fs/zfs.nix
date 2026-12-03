@@ -38,7 +38,12 @@
 # `zpool import POOLNAME`
 # `-N` to disable automatic mount (useful for native mount especially for /nix)
 # `-R MOUNTPOINT` to auto-mount datasets on another root
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   inherit (lib.modules) mkIf mkDefault mkMerge;
 
@@ -69,8 +74,11 @@ in
           devNodes = mkDefault "/dev/disk/by-id"; # default: /dev/disk/by-id
 
           # List of zpools to import at boot time.
-          # Needed if not using legacy mountpoints.
+          # Needed if not using legacy mountpoints, with multiple zpools.
           extraPools = mkDefault [ ];
+
+          # https://github.com/xddxdd/nix-cachyos-kernel#how-to-use-zfs-modules
+          package = config.boot.kernelPackages.zfs_cachyos or pkgs.zfs;
         };
       };
 
