@@ -14,6 +14,11 @@ recomposable = true
 [all_follow]
 nixpkgs = "nixpkgs"
 
+# input names dropped from every pin, and all their children
+# opt out per-input with keep_inputs
+[omit_inputs]
+names = [ "flake-compat" ]
+
 # [inputs.<name>] fields
 #   url             required, shorturl ok
 #   type            flake (default), fetch, or fixed
@@ -61,7 +66,7 @@ url = "github:nix-community/home-manager"
 # Secure Boot & Measured Boot for NixOS
 [inputs.lanzaboote]
 url = "github:nix-community/lanzaboote"
-# follows = { pre-commit = "" }
+omit_inputs = [ "pre-commit" ]
 # crane
 # rust-overlay
 
@@ -91,12 +96,10 @@ type = "fetch"
 [inputs.nix-alien]
 url = "github:thiagokokada/nix-alien"
 follows = { nix-index-database = "nix-index-database" }
-# flake-compat
 
 # CachyOS kernel for NixOS
 [inputs.nix-cachyos-kernel]
 url = "github:xddxdd/nix-cachyos-kernel/release"
-# flake-compat
 # flake-parts
 
 # Weekly updated nix-index database
