@@ -24,6 +24,7 @@ in
         };
       };
       lanzaboote.enable = mkEnableOption "Lanzaboote Secure Boot";
+      limine.enable = mkEnableOption "Limine boot loader";
 
       configurationLimit = mkOption {
         type = int;
@@ -53,6 +54,7 @@ in
             cfg.loader.systemd-boot
             cfg.loader.grub
             cfg.loader.lanzaboote
+            cfg.loader.limine
           ] <= 1;
         message = "You cannot enable more than one boot loader.";
       }
