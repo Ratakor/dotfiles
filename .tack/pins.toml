@@ -61,7 +61,7 @@ url = "github:nix-community/home-manager"
 # Secure Boot & Measured Boot for NixOS
 [inputs.lanzaboote]
 url = "github:nix-community/lanzaboote"
-follows = { pre-commit = "" }
+# follows = { pre-commit = "" }
 # crane
 # rust-overlay
 
@@ -90,7 +90,14 @@ type = "fetch"
 # Run unpatched binaries on Nix/NixOS
 [inputs.nix-alien]
 url = "github:thiagokokada/nix-alien"
-follows = { flake-compat = "", nix-index-database = "nix-index-database" }
+follows = { nix-index-database = "nix-index-database" }
+# flake-compat
+
+# CachyOS kernel for NixOS
+[inputs.nix-cachyos-kernel]
+url = "github:xddxdd/nix-cachyos-kernel/release"
+# flake-compat
+# flake-parts
 
 # Weekly updated nix-index database
 # Used standalone and dependency of nix-alien

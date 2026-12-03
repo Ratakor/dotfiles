@@ -14,6 +14,7 @@
     "niri": "github:niri-wm/niri",
     "niri_tweaks": "github:heyoeyo/niri_tweaks",
     "nix-alien": "github:thiagokokada/nix-alien",
+    "nix-cachyos-kernel": "github:xddxdd/nix-cachyos-kernel/release",
     "nix-index-database": "github:nix-community/nix-index-database",
     "nix-wrapper-modules": "github:BirdeeHub/nix-wrapper-modules",
     "nixos-core": "github:manic-systems/nixos-core",
@@ -162,6 +163,15 @@
     "rev": "a9d3619774b7508f5d52baa09a4449a61b72c8bc",
     "narHash": "sha256-i2IAZOKp1tEVOhPOl0OBx5gFi/gglJWJUCfwVs4k5es=",
     "lastModified": 1794748314
+  },
+  "nix-cachyos-kernel": {
+    "type": "github",
+    "owner": "xddxdd",
+    "repo": "nix-cachyos-kernel",
+    "rev": "d88f87339ebb0e4312c2c9bed72a267ded465b80",
+    "narHash": "sha256-T490QkgYd3gpWkrfGoVSA0aX7Z7f22gGEDiuqCmuDq0=",
+    "lastModified": 1796289943,
+    "public": true
   },
   "nix-index-database": {
     "type": "github",
