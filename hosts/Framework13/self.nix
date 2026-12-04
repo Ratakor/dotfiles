@@ -36,7 +36,7 @@ in
       };
       boot = {
         loader.systemd-boot.enable = true; # switch to lanzaboote or limine?
-        kernel = pkgs.cachyosKernels.linuxPackages-cachyos-latest-x86_64-v3;
+        kernel = pkgs.cachyosKernels.linuxPackages-cachyos-latest-lto-x86_64-v3;
       };
       # fs.zfs.arcMax = 5 * GiB;
       security = {

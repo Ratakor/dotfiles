@@ -35,10 +35,15 @@ in
 
     kernel = mkOption {
       type = raw;
-      # see also pkgs.linuxPackages_xanmod
-      default = if config.boot.zfs.enabled then pkgs.linuxPackages else pkgs.linuxPackages_latest;
+      default = pkgs.linuxPackages;
       defaultText = literalExpression ''
-        if config.boot.zfs.enabled then pkgs.linuxPackages else pkgs.linuxPackages_latest
+        pkgs.linuxPackages
+      '';
+      # pkgs.linuxPackages_latest
+      # pkgs.linuxPackages_xanmod
+      # pkgs.linuxPackages_xanmod_latest
+      example = literalExpression ''
+        pkgs.cachyosKernels.linuxPackages-cachyos-latest-lto-x86_64-v3;
       '';
       description = "The kernel packages to use for the system.";
     };
