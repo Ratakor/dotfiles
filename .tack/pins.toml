@@ -100,7 +100,8 @@ follows = { nix-index-database = "nix-index-database" }
 # CachyOS kernel for NixOS
 [inputs.nix-cachyos-kernel]
 url = "github:xddxdd/nix-cachyos-kernel/release"
-# flake-parts
+exclude_follow  = [ "nixpkgs" ] # avoid cache misses
+# omit_inputs = [ "flake-parts" ] # we can't do that :(
 
 # Weekly updated nix-index database
 # Used standalone and dependency of nix-alien
@@ -110,7 +111,7 @@ url = "github:nix-community/nix-index-database"
 # Library for using modules to wrap packages with configuration directly,
 # and a collection of pre-built wrapper modules!
 [inputs.nix-wrapper-modules]
-url = "github:BirdeeHub/nix-wrapper-modules"
+url = "github:nix-community/nix-wrapper-modules"
 type = "fetch"
 
 # Core NixOS utilities in safe, portable Rust for NixOS and friends
