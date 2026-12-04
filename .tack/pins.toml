@@ -71,6 +71,8 @@ omit_inputs = [ "pre-commit" ]
 # rust-overlay
 
 # A smooth, native Wayland file manager.
+# FIXME: remove once https://github.com/NixOS/nixpkgs/pull/589626 is merged
+# (also need to handle user config manually since there is no home-manager module but should be EASY)
 [inputs.luciole]
 url = "github:noctalia-dev/luciole"
 
@@ -100,7 +102,7 @@ follows = { nix-index-database = "nix-index-database" }
 # CachyOS kernel for NixOS
 [inputs.nix-cachyos-kernel]
 url = "github:xddxdd/nix-cachyos-kernel/release"
-exclude_follow  = [ "nixpkgs" ] # avoid cache misses
+exclude_follow = [ "nixpkgs" ] # avoid cache misses
 # omit_inputs = [ "flake-parts" ] # we can't do that :(
 
 # Weekly updated nix-index database
@@ -131,6 +133,7 @@ url = "channel:nixos-unstable"
 # A sleek and minimal desktop shell thoughtfully crafted for Wayland
 [inputs.noctalia]
 url = "github:noctalia-dev/noctalia"
+tag = "v{version}"
 
 # Network Printer, or; "No Problem" (We still have Many Problems)
 [inputs.np]
