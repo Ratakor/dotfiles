@@ -1,9 +1,4 @@
-{
-  config,
-  lib,
-  sources,
-  ...
-}:
+{ config, lib, ... }:
 let
   inherit (lib.modules) mkIf;
 
@@ -12,11 +7,9 @@ let
   sys = config.self.system;
 in
 {
-  imports = [ sources.noctalia-greeter.nixosModules.default ];
-
   services.displayManager.noctalia-greeter = mkIf (sys.login.manager == "noctalia-greeter") {
     enable = true;
-    passwordless-sync-users = [ config.user.name ];
+    passwordlessSyncUsers = [ config.user.name ];
     settings = {
       # session.default = dprg.windowManager.name;
 

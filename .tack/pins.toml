@@ -132,9 +132,6 @@ url = "channel:nixos-unstable"
 [inputs.noctalia]
 url = "github:noctalia-dev/noctalia"
 
-[inputs.noctalia-greeter]
-url = "github:noctalia-dev/noctalia-greeter"
-
 # Network Printer, or; "No Problem" (We still have Many Problems)
 [inputs.np]
 url = "github:notashelf/np"
