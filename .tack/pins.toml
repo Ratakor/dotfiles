@@ -102,8 +102,7 @@ follows = { nix-index-database = "nix-index-database" }
 # CachyOS kernel for NixOS
 [inputs.nix-cachyos-kernel]
 url = "github:xddxdd/nix-cachyos-kernel/release"
-exclude_follow = [ "nixpkgs" ] # avoid cache misses
-# omit_inputs = [ "flake-parts" ] # we can't do that :(
+type = "fetch"
 
 # Weekly updated nix-index database
 # Used standalone and dependency of nix-alien

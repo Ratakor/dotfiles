@@ -94,11 +94,6 @@ import sources.nixpkgs {
   overlays = [
     self.overlays.default
 
-    # Add CachyOS kernels as `pkgs.cachyosKernels.linuxPackage-*`.
-    # Use `default` overlay instead of `pinned` to use this instance of nixpkgs.
-    # https://github.com/CachyOS/linux-cachyos#cpu-compatibility-check
-    sources.nix-cachyos-kernel.overlays.pinned
-
     (final: prev: {
       # Replace nixpkgs' pristine lib with our filthy one
       inherit lib;
@@ -112,6 +107,17 @@ import sources.nixpkgs {
 
       # Interface to any nixpkgs revision
       multiverse = sources.multiverse.multiverse.${system};
+
+      # Add CachyOS kernels as `pkgs.cachyosKernels.linuxPackage-*`.
+      # https://github.com/CachyOS/linux-cachyos#cpu-compatibility-check
+      # We do all this instead of using the pinned overlay because
+      # - it avoid pulling unneeded dependencies to use this pkgs instance
+      # - it avoid pulling the convenient useless flake-parts
+      # - sadly using prev instead of nix-cachyos-kernel's pinned nixpkgs
+      #   instance induce binary cache misses but whatever i guess
+      cachyosKernels = import "${sources.nix-cachyos-kernel}/loadPackages.nix" {
+        inherit (sources) nixpkgs;
+      } prev;
 
       # This fixes conflict with our custom scripts at pkgs.scripts
       mpv = prev.mpv.override { scripts = [ ]; };
