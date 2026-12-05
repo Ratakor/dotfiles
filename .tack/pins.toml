@@ -72,7 +72,6 @@ omit_inputs = [ "pre-commit" ]
 
 # A smooth, native Wayland file manager.
 # FIXME: remove once https://github.com/NixOS/nixpkgs/pull/589626 is merged
-# (also need to handle user config manually since there is no home-manager module but should be EASY)
 [inputs.luciole]
 url = "github:noctalia-dev/luciole"
 

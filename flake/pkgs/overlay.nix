@@ -32,6 +32,9 @@ let
         # Declarative disk partitioning and formatting using nix
         inherit (sources.disko.packages.${system}) disko disko-install;
 
+        # FIXME: remove once https://github.com/NixOS/nixpkgs/pull/589626 is merged
+        luciole = sources.luciole.packages.${system}.default;
+
         # Network Printer
         network-printer = pkgs.callPackage "${sources.np}/nix/package.nix" {
           xcb-util-cursor = pkgs.libxcb-cursor;
