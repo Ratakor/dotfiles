@@ -22,8 +22,10 @@ in
         support32Bit = isx86Linux pkgs;
       };
       pulse.enable = true;
-      jack.enable = true;
     };
+
+    # provide pw-jack wrapper to run applications that require JACK
+    # environment.systemPackages = [ config.services.pipewire.package.jack ];
 
     # That's probably not needed.
     # systemd.user.services = {
