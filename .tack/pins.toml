@@ -55,6 +55,12 @@ url = "github:AvengeMedia/dms-plugin-registry"
 url = "codeberg:celenity/Dove?ref=pages"
 follows = { phoenix = "phoenix" }
 
+# Path of Exile 2 trading app for price checking
+[inputs.exiled-exchange-2]
+url = "https://github.com/Kvan7/Exiled-Exchange-2/releases/download/{tag}/Exiled-Exchange-2-{version}.AppImage"
+type = "fixed"
+tag = "v{version}"
+
 # Nix flake for the Helium browser
 [inputs.helium]
 url = "github:amaanq/helium-flake"

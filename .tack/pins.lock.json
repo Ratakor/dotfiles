@@ -5,6 +5,7 @@
     "disko": "github:nix-community/disko",
     "dms-plugin-registry": "github:AvengeMedia/dms-plugin-registry",
     "dove": "git+https://codeberg.org/celenity/Dove?ref=pages",
+    "exiled-exchange-2": "https://github.com/Kvan7/Exiled-Exchange-2/releases/download/{tag}/Exiled-Exchange-2-{version}.AppImage",
     "helium": "github:amaanq/helium-flake",
     "home-manager": "github:nix-community/home-manager",
     "lanzaboote": "github:nix-community/lanzaboote",
@@ -77,6 +78,14 @@
     "rev": "8016a2f68be770e0c70bb20ad5b749f11b9e3cea",
     "narHash": "sha256-5pVR2bc6mRGmuOYXJZ2HpwQXwJ1bT7PZcYuQfPoJFXw=",
     "lastModified": 1793496980
+  },
+  "exiled-exchange-2": {
+    "type": "fixed",
+    "url": "https://github.com/Kvan7/Exiled-Exchange-2/releases/download/v0.16.3/Exiled-Exchange-2-0.16.3.AppImage",
+    "sha256": "sha256-aAHFELdlL7cccpzAW9ROHF1hZDAnQGTLLtDonS0CT2Q=",
+    "unpack": "file",
+    "tag": "v0.16.3",
+    "version": "0.16.3"
   },
   "helium": {
     "type": "github",

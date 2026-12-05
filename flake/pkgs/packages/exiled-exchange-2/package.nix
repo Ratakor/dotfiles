@@ -1,32 +1,25 @@
 # based on https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/aw/awakened-poe-trade/package.nix
 {
   lib,
-  fetchurl,
   stdenv,
   appimageTools,
   makeWrapper,
   electron,
   libxtst,
   libxt,
-
-  nix-update-script,
+  sources,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "exiled-exchange-2";
-  version = "0.15.8";
+  inherit (sources._meta.exiled-exchange-2) version;
 
-  src = fetchurl {
-    url = "https://github.com/Kvan7/Exiled-Exchange-2/releases/download/v${finalAttrs.version}/Exiled-Exchange-2-${finalAttrs.version}.AppImage";
-    hash = "sha256-xmEvKJkRFJokzOa/6qRqT4+QKfnfjIoAfqP+oDqyxH8=";
-  };
+  src = sources.exiled-exchange-2;
 
   passthru = {
     appImageContents = appimageTools.extract {
       inherit (finalAttrs) pname src version;
     };
-
-    updateScript = nix-update-script { };
   };
 
   dontUnpack = true;
