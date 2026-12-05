@@ -88,11 +88,6 @@ type = "fetch"
 [inputs.niri]
 url = "github:niri-wm/niri"
 
-# Scripts for additional functionality when using niri
-[inputs.niri_tweaks]
-url = "github:heyoeyo/niri_tweaks"
-type = "fetch"
-
 # Run unpatched binaries on Nix/NixOS
 [inputs.nix-alien]
 url = "github:thiagokokada/nix-alien"
@@ -138,6 +133,11 @@ tag = "v{version}"
 [inputs.np]
 url = "github:notashelf/np"
 type = "fetch"
+
+# A tool that automatically maximizes the only window of a niri workspace
+[inputs.oniri]
+url = "github:antiz96/oniri"
+tag = "v{version}"
 
 # Phoenix is a suite of configurations & advanced modifications for Mozilla
 # Firefox, designed to put the user first - with a focus on privacy, security,

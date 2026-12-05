@@ -46,6 +46,9 @@ let
         # Run unpatched binaries on Nix/NixOS
         nix-alien = sources.nix-alien.packages.${system}.default;
 
+        # A tool that automatically maximizes the only window of a niri workspace
+        oniri = sources.oniri.packages.${system}.default;
+
         # Source of sources
         tack = sources.tack.packages.${system}.default;
 

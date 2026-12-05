@@ -12,7 +12,6 @@
     "multiverse": "github:fzakaria/nixpkgs-multiverse",
     "ndg": "github:feel-co/ndg",
     "niri": "github:niri-wm/niri",
-    "niri_tweaks": "github:heyoeyo/niri_tweaks",
     "nix-alien": "github:thiagokokada/nix-alien",
     "nix-cachyos-kernel": "github:xddxdd/nix-cachyos-kernel/release",
     "nix-index-database": "github:nix-community/nix-index-database",
@@ -22,6 +21,7 @@
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
     "noctalia": "github:noctalia-dev/noctalia",
     "np": "github:notashelf/np",
+    "oniri": "github:antiz96/oniri",
     "phoenix": "git+https://codeberg.org/celenity/Phoenix?ref=pages",
     "tack": "github:manic-systems/tack",
     "treefmt-nix": "github:numtide/treefmt-nix",
@@ -144,19 +144,6 @@
     "lastModified": 1796448630,
     "public": true
   },
-  "niri_tweaks": {
-    "type": "github",
-    "owner": "heyoeyo",
-    "repo": "niri_tweaks",
-    "rev": "9af823601b5cd33e70d86c7663f4337c388c010a",
-    "narHash": "sha256-QSOKfd1ecJ9KOJa/NOww4iLUnLFo1YOx8HnxSwHJNvg=",
-    "lastModified": 1796138595,
-    "archive": {
-      "hash": "sha256-21Fbr3lPIlgqUBiX+M5gfdZ1AI3KKXss5752AbHIUN8=",
-      "outHash": "sha256-CQz/D0K7GWQBACUm4IZ5JjtCbssrbk9dWonwi94WHQw="
-    },
-    "public": true
-  },
   "nix-alien": {
     "type": "github",
     "owner": "thiagokokada",
@@ -243,6 +230,17 @@
     "rev": "3d4ce335e306c998580522f571bf5fc340f39df1",
     "narHash": "sha256-KC+Tj43cjDcHtul7DoyaEKMzyDI5drHtsnArPfQVKGU=",
     "lastModified": 1765281846
+  },
+  "oniri": {
+    "type": "github",
+    "owner": "antiz96",
+    "repo": "oniri",
+    "rev": "11cd996734541c23fc81ba4b8a8754061c6663a8",
+    "narHash": "sha256-cFyjLzpSJ5FqH5Y0j5jK1ajUJEs8Gm5dqzoDN0fEKaE=",
+    "lastModified": 1795965928,
+    "public": true,
+    "tag": "v1.3.11",
+    "version": "1.3.11"
   },
   "phoenix": {
     "type": "git",
