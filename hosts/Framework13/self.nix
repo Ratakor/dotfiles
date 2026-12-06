@@ -45,10 +45,6 @@ in
     };
 
     programs = {
-      default = {
-        desktopShell.name = "noctalia";
-        # xdg.portal.name = "kde";
-      };
       dev.enable = true;
       gaming = {
         enable = true;

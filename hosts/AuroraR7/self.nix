@@ -53,8 +53,6 @@
       default = {
         # xdg.portal.name = "kde";
 
-        desktopShell.name = "noctalia";
-
         # launcher.name = "walker";
         # desktopShell.name = "dms";
         # wallpaper.name = "wpaperd";

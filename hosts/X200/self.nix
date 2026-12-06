@@ -39,7 +39,6 @@ in
     programs = {
       default = {
         terminal.name = "foot";
-        desktopShell.name = "noctalia";
 
         # desktopShell.name = null;
         # xdg.portal.name = "gtk";

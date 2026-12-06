@@ -24,9 +24,9 @@ in
           "dms"
           "noctalia"
         ]);
-        default = if sys.video.enable then "dms" else null;
+        default = if sys.video.enable then "noctalia" else null;
         defaultText = literalExpression ''
-          if sys.video.enable then "dms" else null
+          if sys.video.enable then "noctalia" else null
         '';
         description = ''
           The default desktop shell to use.
