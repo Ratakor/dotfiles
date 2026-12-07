@@ -1,8 +1,10 @@
+# sudo zpool create -o ashift=12 -o autotrim=on -R "$MNT" -O acltype=posixacl -O canmount=off -O dnodesize=auto -O normalization=formD -O relatime=on -O xattr=sa -O mountpoint=none -O compression=on -O dedup=off -O atime=off rpool /dev/sdb3
 # https://openzfs.github.io/openzfs-docs/Getting%20Started/NixOS/Root%20on%20ZFS.html
 # https://jrs-s.net/2018/08/17/zfs-tuning-cheat-sheet/
+# zfsprops(7), zpoolprops(7)
 # zpool options:
 #   ashift=12 (depends on the drive & cannot be changed)
-#   autotrim=on (/!\ set this to "off" if NOT using a modern nvme ssd)
+#   autotrim=on (/!\ set this to "off" if NOT using a modern (nvme) ssd)
 #
 #   compression=on ("on" corresponds to the best algorithm aka lz4)
 #   dedup=off (/!\ "on" means roughly -15% performance and x5 ram usage)
@@ -16,6 +18,9 @@
 #   encryption=on keyformat=passphrase keylocation=prompt (only on /home and /var)
 #   mountpoint=... (legacy, none (for reserved) or /, /home, ...)
 #   recordsize=... currently keeping default, but maybe 1M for HDDs where storing large files
+#
+#   canmount=off
+#   dnodesize=auto
 #
 # https://forums.ghostbsd.org/d/406-is-zfs-reliable-on-ssds
 # Make sure to create a reserved partition with 10-20% of the total disk capacity
