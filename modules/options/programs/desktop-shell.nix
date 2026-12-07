@@ -1,11 +1,8 @@
 { config, lib, ... }:
 let
-  inherit (lib.options) mkVideoProgram;
+  inherit (lib.options) desktopShells mkVideoProgram;
 in
 mkVideoProgram config "desktop shell" {
-  values = [
-    "dms"
-    "noctalia"
-  ];
+  values = desktopShells;
   default = "dms";
 }

@@ -4,9 +4,7 @@ let
 in
 mkDesktopShellProgram config "launcher" {
   values = [
-    "dms"
     "fuzzel"
-    "noctalia"
     "tofi"
     "vicinae"
     "walker"

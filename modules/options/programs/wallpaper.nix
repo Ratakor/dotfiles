@@ -5,8 +5,6 @@ in
 mkDesktopShellProgram config "walpaper utility" {
   values = [
     # "awww" # TODO
-    "dms"
-    "noctalia"
     "randwp" # backed by swaybg
     "wpaperd"
   ];

@@ -28,6 +28,7 @@ sources:
     inherit (self.lists) ifold0 ifold1;
     inherit (self.options)
       mkEnableOptions
+      desktopShells
       mkDesktopShellProgram
       mkVideoProgram
       mkProgram

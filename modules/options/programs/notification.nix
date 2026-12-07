@@ -5,9 +5,7 @@ let
 in
 mkDesktopShellProgram config "notification daemon" {
   values = [
-    "dms"
     "mako"
-    "noctalia"
   ];
   optionPath = [ "notification" ]; # because notificationDaemon was way too verbose
 }

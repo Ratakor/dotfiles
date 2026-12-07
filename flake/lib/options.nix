@@ -9,7 +9,6 @@ let
     recursiveUpdate
     setAttrByPath
     ;
-  inherit (lib.lists) optional;
   inherit (lib.modules) mkIf;
   inherit (lib.options)
     mkEnableOption
@@ -20,7 +19,12 @@ let
   inherit (lib.strings) optionalString toCamelCase;
   inherit (lib.trivial) id;
   inherit (lib.types) enum nullOr str;
-  inherit (self.options) mkEnableOptions mkProgram mkCommandOption;
+  inherit (self.options)
+    desktopShells
+    mkEnableOptions
+    mkProgram
+    mkCommandOption
+    ;
 in
 {
   /**
@@ -42,21 +46,45 @@ in
       enable = mkEnableOption value;
     });
 
-  # could also add desktopShell values to values...
+  desktopShells = [
+    "dms"
+    "noctalia"
+  ];
+
   mkDesktopShellProgram =
-    config: name: args:
-    mkProgram config name (
-      args
-      // {
-        nullable = true;
-        default = config.self.programs.default.desktopShell.name;
-        defaultText = literalExpression ''
-          config.self.programs.default.desktopShell.name
-        '';
-        redirectTo = "desktopShell";
-        partOfDesktopShell = true;
-      }
-    );
+    config: name:
+    {
+      values ? [ ],
+      optionPath ? [ (toCamelCase name) ],
+      ...
+    }@args:
+    let
+      prg = config.self.programs;
+    in
+    {
+      imports = [
+        (mkProgram config name (
+          {
+            nullable = true;
+            default = prg.default.desktopShell.name;
+            defaultText = literalExpression ''
+              config.self.programs.default.desktopShell.name
+            '';
+            redirectTo = "desktopShell";
+          }
+          // args
+          // {
+            inherit optionPath;
+            values = values ++ desktopShells;
+          }
+        ))
+      ];
+
+      config.assertions = map (shell: {
+        assertion = (getAttrFromPath optionPath prg).${shell}.enable -> prg.desktopShell.${shell}.enable;
+        message = "Desktop shell `${shell}` must be enabled to provide `${name}`.";
+      }) desktopShells;
+    };
 
   mkVideoProgram =
     config: name: args:
@@ -85,8 +113,6 @@ in
       defaultText ? null,
       # Whether to include default.${optionPath}.package
       hasPackage ? false,
-      # Whether to redirect to desktop shell option in description
-      partOfDesktopShell ? false, # TODO: can be checked if desktop shell in value
       # Optional redirection to another option in description
       redirectTo ? null,
       # Commands provided by default program, name: description
@@ -138,10 +164,6 @@ in
           value = (getAttrFromPath optionPath prg.default).name;
         in
         (if nullable then mkIf (value != null) else id) {
-          assertions = optional partOfDesktopShell {
-            assertion = prg.desktopShell ? ${value} -> prg.desktopShell.${value}.enable;
-            message = "The corresponding desktop shell must be enabled for ${name}.";
-          };
           self.programs = setAttrByPath (
             optionPath
             ++ [

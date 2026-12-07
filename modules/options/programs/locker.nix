@@ -5,9 +5,7 @@ in
 # rename to lock?
 mkDesktopShellProgram config "locker" {
   values = [
-    "dms"
     "glitchlock" # backed by swaylock
-    "noctalia"
     "swaylock"
   ];
   commands = {

@@ -5,8 +5,6 @@ let
 in
 mkDesktopShellProgram config "status bar" {
   values = [
-    "dms"
-    "noctalia"
     "waybar"
   ];
   commands = {

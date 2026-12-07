@@ -4,8 +4,6 @@ let
 in
 mkDesktopShellProgram config "power menu" {
   values = [
-    "dms"
-    "noctalia"
     "wlogout"
   ];
   commands = {
