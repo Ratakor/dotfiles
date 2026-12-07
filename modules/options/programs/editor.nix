@@ -1,31 +1,23 @@
 { config, lib, ... }:
 let
-  inherit (lib.options) mkProgram;
-
+  inherit (lib.options) mkProgram mkEnableOption literalExpression;
 in
-{
-  imports = [
-    (mkProgram config "editor" {
-      values = [
-        "helix"
-        "micro"
-      ];
-      default = "helix";
-      nullable = false;
-      hasPackage = true;
-    })
-
-    (mkProgram config "visual editor" {
-      values = [
-        "zed"
-      ];
-      optionPath = [
-        "editor"
-        "visual"
-      ];
-      nullable = true;
-      default = null;
-      hasPackage = true;
-    })
+mkProgram config "editor" {
+  values = [
+    "helix"
+    "micro"
+    "zed"
   ];
+  default = "helix";
+  hasPackage = true;
+  extraOptions = {
+    helix = {
+      enableNoctaliaIntegration = mkEnableOption "noctalia integration" // {
+        default = config.self.programs.desktopShell.noctalia.enable;
+        defaultText = literalExpression ''
+          config.self.programs.desktopShell.noctalia.enable
+        '';
+      };
+    };
+  };
 }

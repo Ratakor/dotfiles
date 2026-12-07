@@ -1,10 +1,7 @@
-# tack pins
-# edit by hand or with tack add / rm / alias
-# nix reads pins.lock.json
-# this file drives tack update
+# tack pins. edit by hand or with tack add / rm / alias
+# nix reads pins.lock.json; this file drives tack update
 
-# shorturl schemes
-# `scheme:rest` expands by substituting `rest` into the template `{path}`
+# shorturl schemes. scheme:rest expands rest into {path}
 [shorturls]
 codeberg = "git+https://codeberg.org/{path}"
 channel = "https://channels.nixos.org/{path}/nixexprs.tar.zst"
@@ -17,15 +14,21 @@ recomposable = true
 [all_follow]
 nixpkgs = "nixpkgs"
 
-# inputs.<name> fields
-#   url             required, shorturl ok, ?rev=<sha> pins an exact commit
+# input names dropped from every pin, and all their children
+# opt out per-input with keep_inputs
+[omit_inputs]
+names = [ "flake-compat" ]
+
+# [inputs.<name>] fields
+#   url             required, shorturl ok
 #   type            flake (default), fetch, or fixed
 #   flake           legacy false means type = "fetch"
 #   follows         { child = "pin" } override map
 #   exclude_follow  all_follow names to skip
 #   dir             subdir holding flake.nix
 #   submodules      fetch git submodules
-#   unpack          fixed-only tarball or file
+#   unpack          fixed-only: tarball or file
+#   tag             follow the newest tag like "v{version}", numbers joined by one of `.` `-` `_`
 
 # age-encrypted secrets for NixOS and Home manager
 [inputs.agenix]
@@ -52,6 +55,12 @@ url = "github:AvengeMedia/dms-plugin-registry"
 url = "codeberg:celenity/Dove?ref=pages"
 follows = { phoenix = "phoenix" }
 
+# Path of Exile 2 trading app for price checking
+[inputs.exiled-exchange-2]
+url = "https://github.com/Kvan7/Exiled-Exchange-2/releases/download/{tag}/Exiled-Exchange-2-{version}.AppImage"
+type = "fixed"
+tag = "v{version}"
+
 # Nix flake for the Helium browser
 [inputs.helium]
 url = "github:amaanq/helium-flake"
@@ -63,9 +72,18 @@ url = "github:nix-community/home-manager"
 # Secure Boot & Measured Boot for NixOS
 [inputs.lanzaboote]
 url = "github:nix-community/lanzaboote"
-follows = { pre-commit = "" }
+omit_inputs = [ "pre-commit" ]
 # crane
 # rust-overlay
+
+# A smooth, native Wayland file manager.
+# FIXME: remove once https://github.com/NixOS/nixpkgs/pull/589626 is merged
+[inputs.luciole]
+url = "github:noctalia-dev/luciole"
+
+# Any version of any nixpkgs package, from one flake input
+[inputs.multiverse]
+url = "github:fzakaria/nixpkgs-multiverse"
 
 # Not a Docs Generator
 [inputs.ndg]
@@ -76,15 +94,15 @@ type = "fetch"
 [inputs.niri]
 url = "github:niri-wm/niri"
 
-# Scripts for additional functionality when using niri
-[inputs.niri_tweaks]
-url = "github:heyoeyo/niri_tweaks"
-type = "fetch"
-
 # Run unpatched binaries on Nix/NixOS
 [inputs.nix-alien]
 url = "github:thiagokokada/nix-alien"
-follows = { flake-compat = "", nix-index-database = "nix-index-database" }
+follows = { nix-index-database = "nix-index-database" }
+
+# CachyOS kernel for NixOS
+[inputs.nix-cachyos-kernel]
+url = "github:xddxdd/nix-cachyos-kernel/release"
+type = "fetch"
 
 # Weekly updated nix-index database
 # Used standalone and dependency of nix-alien
@@ -94,7 +112,7 @@ url = "github:nix-community/nix-index-database"
 # Library for using modules to wrap packages with configuration directly,
 # and a collection of pre-built wrapper modules!
 [inputs.nix-wrapper-modules]
-url = "github:BirdeeHub/nix-wrapper-modules"
+url = "github:nix-community/nix-wrapper-modules"
 type = "fetch"
 
 # Core NixOS utilities in safe, portable Rust for NixOS and friends
@@ -113,16 +131,18 @@ url = "channel:nixos-unstable"
 
 # A sleek and minimal desktop shell thoughtfully crafted for Wayland
 [inputs.noctalia]
-url = "github:noctalia-dev/noctalia?ref=cachix"
-exclude_follow = [ "nixpkgs" ] # needed to avoid cache misses
-
-[inputs.noctalia-greeter]
-url = "github:noctalia-dev/noctalia-greeter"
+url = "github:noctalia-dev/noctalia"
+tag = "v{version}"
 
 # Network Printer, or; "No Problem" (We still have Many Problems)
 [inputs.np]
 url = "github:notashelf/np"
 type = "fetch"
+
+# A tool that automatically maximizes the only window of a niri workspace
+[inputs.oniri]
+url = "github:antiz96/oniri"
+tag = "v{version}"
 
 # Phoenix is a suite of configurations & advanced modifications for Mozilla
 # Firefox, designed to put the user first - with a focus on privacy, security,

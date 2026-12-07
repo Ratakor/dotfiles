@@ -4,5 +4,13 @@
 {
   imports = [ sources.nixos-core.nixosModules.default ];
 
-  system.nixos-core.enable = true;
+  system.nixos-core.enable = false;
+
+  # https://github.com/manic-systems/nixos-core/issues/79
+  # system.nixos-core.components = {
+  #   extraUtilsCommand.enable = false;
+  #   bootStage1.enable = false;
+  #   initialRamdisk.enable = false;
+  #   nixosInitCompat.enable = true;
+  # };
 }

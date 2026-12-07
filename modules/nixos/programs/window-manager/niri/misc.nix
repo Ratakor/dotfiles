@@ -7,7 +7,7 @@
   ...
 }:
 let
-  inherit (lib.meta) getExe;
+  inherit (lib.meta) getExe getExe';
 
   inherit (config.hm.xdg.userDirs.extraConfig) SCREENSHOTS;
   sys = config.self.system;
@@ -23,7 +23,7 @@ in
   // Add lines like this to spawn processes at startup.
   // Note that running niri as a session supports xdg-desktop-autostart,
   // which may be more convenient to use.
-  spawn-sh-at-startup "python3 ${sources.niri_tweaks}/niri_tilemod.py -n 1"
+  spawn-sh-at-startup "${getExe' pkgs.oniri "oniri"} --tiling-layout"
 
   // Uncomment this line to ask the clients to omit their client-side decorations if possible.
   // If the client will specifically ask for CSD, the request will be honored.
@@ -45,7 +45,7 @@ in
     xcursor-theme "${sys.cursor.theme}"
     xcursor-size ${toString sys.cursor.size}
     // hide-when-typing
-    // hide-after-inactive-ms 1000
+    hide-after-inactive-ms 3000
   }
 
   overview {

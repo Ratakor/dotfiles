@@ -13,15 +13,15 @@ let
   acknowledgedUnfreePackages = [
     # apps
     "discord"
-    "spotify"
-    "ouch" # rar
-    "osu-lazer-bin"
-    "antigravity-cli"
-    "claude-code"
-
-    # steam
+    "discord-unwrapped"
     "steam"
     "steam-unwrapped"
+    "spotify"
+    "osu-lazer-bin"
+    "ouch" # rar
+    "antigravity-cli"
+    "claude-code"
+    "wowup-cf"
 
     # chromium drm
     "widevine-cdm"
@@ -34,6 +34,7 @@ let
     "cuda_cudart"
     "cuda_compat"
     "cuda_nvcc"
+    "cuda_nvrtc"
     "cuda_cccl"
     "libcublas"
 
@@ -103,6 +104,20 @@ import sources.nixpkgs {
 
       # Helium Browser
       helium = sources.helium.packages.${system}.default;
+
+      # Interface to any nixpkgs revision
+      multiverse = sources.multiverse.multiverse.${system};
+
+      # Add CachyOS kernels as `pkgs.cachyosKernels.linuxPackage-*`.
+      # https://github.com/CachyOS/linux-cachyos#cpu-compatibility-check
+      # We do all this instead of using the pinned overlay because
+      # - it avoid pulling unneeded dependencies to use this pkgs instance
+      # - it avoid pulling the convenient useless flake-parts
+      # - sadly using prev instead of nix-cachyos-kernel's pinned nixpkgs
+      #   instance induce binary cache misses but whatever i guess
+      cachyosKernels = import "${sources.nix-cachyos-kernel}/loadPackages.nix" {
+        inherit (sources) nixpkgs;
+      } prev;
 
       # This fixes conflict with our custom scripts at pkgs.scripts
       mpv = prev.mpv.override { scripts = [ ]; };

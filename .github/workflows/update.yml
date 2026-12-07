@@ -21,7 +21,7 @@ jobs:
           token: "${{ secrets.FLAKE_UPDATE_PAT }}"
 
       - name: "Set up Nix"
-        uses: cachix/install-nix-action@v31
+        uses: cachix/install-nix-action@v32
         with:
           extra_nix_config: |
             experimental-features = nix-command flakes pipe-operators
@@ -32,7 +32,7 @@ jobs:
           name: ratakor
 
       - name: "Update sources"
-        run: nix run .#tack -- update
+        run: nix run .#tack -- update --accept
 
       - uses: stefanzweifel/git-auto-commit-action@v7
         with:

@@ -32,6 +32,9 @@ let
         # Declarative disk partitioning and formatting using nix
         inherit (sources.disko.packages.${system}) disko disko-install;
 
+        # FIXME: remove once https://github.com/NixOS/nixpkgs/pull/589626 is merged
+        luciole = sources.luciole.packages.${system}.default;
+
         # Network Printer
         network-printer = pkgs.callPackage "${sources.np}/nix/package.nix" {
           xcb-util-cursor = pkgs.libxcb-cursor;
@@ -42,6 +45,9 @@ let
 
         # Run unpatched binaries on Nix/NixOS
         nix-alien = sources.nix-alien.packages.${system}.default;
+
+        # A tool that automatically maximizes the only window of a niri workspace
+        oniri = sources.oniri.packages.${system}.default;
 
         # Source of sources
         tack = sources.tack.packages.${system}.default;

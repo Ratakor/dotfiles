@@ -52,7 +52,7 @@
 
     programs = {
       default = {
-        editor.visual.name = "zed";
+        editor.name = "zed"; # micro?
         locker.name = "glitchlock";
         mediaPlayer.name = "vlc";
 
@@ -74,7 +74,6 @@
         onlyoffice.enable = true;
         obs-studio.enable = true;
         teams.enable = true;
-        nixbit.enable = true;
       };
       mediaPlayer.mpv.enable = true;
       email.thunderbird.dove = false;

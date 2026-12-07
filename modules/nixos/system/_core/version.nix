@@ -31,4 +31,6 @@ in
     # We override it because I don't like the raw default of nixpkgs (see lib.trivial.versionSuffix).
     nixos.versionSuffix = mkForce ".${date}.${rev}";
   };
+
+  hm.home.enableNixpkgsReleaseCheck = false;
 }

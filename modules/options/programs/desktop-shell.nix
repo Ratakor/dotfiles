@@ -4,5 +4,5 @@ let
 in
 mkVideoProgram config "desktop shell" {
   values = desktopShells;
-  default = "dms";
+  default = "noctalia";
 }

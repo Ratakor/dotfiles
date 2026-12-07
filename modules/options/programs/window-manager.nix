@@ -9,6 +9,7 @@ mkVideoProgram config "window manager" {
     "niri"
     # "river"
     "river-classic"
+    # "umbriel" # TODO: https://docs.noctalia.dev/umbriel/
   ];
   default = "niri";
   commands = {

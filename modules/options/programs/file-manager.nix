@@ -5,20 +5,25 @@ let
 in
 mkProgram config "file manager" {
   values = [
-    "yazi" # terminal file manager
-    "nautilus" # gnome
     "dolphin" # kde
+    "luciole" # noctalia
+    "nautilus" # gnome
+    "yazi" # terminal file manager
   ];
-  redirectTo = "xdg.portal";
+  redirectTo = "xdg.portal"; # TODO: also redirect to desktopShell?
   default =
-    if config.self.programs.default.xdg.portal.name == "gnome" then
+    if config.self.programs.default.desktopShell.name == "noctalia" then
+      "luciole"
+    else if config.self.programs.default.xdg.portal.name == "gnome" then
       "nautilus"
     else if config.self.programs.default.xdg.portal.name == "kde" then
       "dolphin"
     else
       "yazi";
   defaultText = literalExpression ''
-    if config.self.programs.default.xdg.portal.name == "gnome" then
+    if config.self.programs.default.desktopShell.name == "noctalia" then
+      "luciole"
+    else if config.self.programs.default.xdg.portal.name == "gnome" then
       "nautilus"
     else if config.self.programs.default.xdg.portal.name == "kde" then
       "dolphin"

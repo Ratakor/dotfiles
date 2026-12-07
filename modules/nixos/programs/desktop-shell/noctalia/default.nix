@@ -1,11 +1,13 @@
 {
   config,
   lib,
+  pkgs,
   sources,
   ...
 }:
 let
   inherit (lib.modules) mkIf;
+  inherit (lib.strings) optionalString;
 
   defaultName = "noctalia";
 
@@ -13,6 +15,7 @@ let
   prg = config.self.programs;
   dprg = prg.default;
   XDG_CACHE_HOME = config.hm.xdg.cacheHome;
+  wallpapersDir = config.hm.xdg.userDirs.extraConfig.WALLPAPERS;
   isDefaultBar = dprg.statusBar.name == defaultName;
   isDefaultLauncher = dprg.launcher.name == defaultName;
   isDefaultWallpaper = dprg.wallpaper.name == defaultName;
@@ -34,6 +37,7 @@ in
       launcher = mkIf isDefaultLauncher {
         cmd = "noctalia msg panel-toggle launcher";
         emoji = "noctalia msg panel-toggle launcher '/emo '";
+        # there is "noctalia dmenu" omg!!
       };
       wallpaper = mkIf isDefaultWallpaper {
         nextRandom = "noctalia msg wallpaper-random";
@@ -47,7 +51,7 @@ in
     hm.programs.noctalia = {
       enable = true;
       systemd.enable = isDefaultBar;
-      # package = pkgs.noctalia-shell;
+      package = pkgs.noctalia; # pkgs.noctalia-shell;
 
       # imagine writing toml lmao eval time go brr
       settings = {
@@ -58,9 +62,10 @@ in
             "weather"
           ];
           end = [
-            "tray "
+            "tray"
             "notifications"
             "clipboard"
+            "recorder" # requires noctalia/screen_recorder plugin
             "network"
             "bluetooth"
             "volume"
@@ -68,10 +73,12 @@ in
             "battery"
             "control-center"
             "session"
+            # "status" # requires icefish/phone-operate plugin
           ];
           start = [
             "launcher"
             "wallpaper"
+            "wallhaven" # requires noctalia/wallhaven plugin
             "workspaces"
             "active_window"
           ];
@@ -82,10 +89,20 @@ in
         };
         battery.warning_threshold = 15;
         calendar.enabled = true;
-        hooks = {
-          colors_changed = ./hooks/colors_changed.sh;
+        dock = {
+          # enabled = true;
+          reserve_space = false;
+          smart_auto_hide = true;
         };
-        location.auto_locate = true;
+        hooks = {
+          colors_changed = pkgs.writeShellScript "noctalia_colors_changed.sh" ''
+            ${optionalString prg.editor.helix.enableNoctaliaIntegration "kill -USR1 $(pidof hx)"}
+          '';
+        };
+        location = {
+          auto_locate = config.location.provider == "geoclue2";
+          inherit (config.location) latitude longitude;
+        };
         lockscreen.blurred_desktop = true;
         notification.enable_daemon = dprg.notification.name == defaultName; # should we use prg?
         nightlight = {
@@ -94,15 +111,40 @@ in
           temperature_day = 6000;
           temperature_night = 3000;
         };
-        # plugins.enabled = [ ];
+        osd.kinds = {
+          media = false;
+          privacy = false; # idk this kinda looks bad on recordings
+        };
+        plugin_settings = {
+          "noctalia/wallhaven" = {
+            download_dir = "${wallpapersDir}/wallhaven";
+            browser_placement = "floating";
+          };
+          "noctalia/screen_recorder" = {
+            directory = "${config.hm.xdg.userDirs.videos}/recordings";
+          };
+        };
+        plugins.enabled = [
+          "noctalia/screen_recorder"
+          # "noctalia/timer"
+          # "noctalia/translator" # idk cool but kinda meh
+          "noctalia/wallhaven"
+          # "icefish/phone-connect"
+          # "icefish/phone-operate"
+        ];
         shell = {
           # avatar_path = user.avatar; # probably overkill and better be configured imperatively
+          greeter_sync.auto_sync = true;
           launch_apps_as_systemd_services = true;
-          panel.transparency_mode = "solid"; # "soft" and "glass" doesn't look that good, maybe need blur
+          panel = {
+            transparency_mode = "glass"; # "solid" "soft" "glass"
+            wallpaper_placement = "floating";
+          };
+          polkit_agent = true;
         };
         theme = {
           mode = colors.variant; # "light" "dark" "auto"
-          source = "builtin"; # "builtin" "wallpaper" "community" "custom"
+          source = "wallpaper"; # "builtin" "wallpaper" "community" "custom"
           builtin = colors.default.noctalia.theme;
           wallpaper_scheme = "vibrant"; # "faithful" is also good
           templates = {
@@ -110,6 +152,7 @@ in
               "gtk3"
               "gtk4"
               "kcolorscheme" # there is also "qt" but I don't think it's needed
+              "luciole"
               "niri"
               "ghostty"
               "helix"
@@ -126,10 +169,11 @@ in
         };
         wallpaper = {
           enabled = isDefaultWallpaper;
-          directory = config.hm.xdg.userDirs.extraConfig.WALLPAPERS;
+          directory = wallpapersDir;
           transition = [ ];
           automation = {
             enabled = true;
+            recursive = true;
             interval_seconds = 30 * 60;
           };
         };
@@ -139,7 +183,7 @@ in
             album_art_only = true;
             hide_when_no_media = true;
           };
-          wallpaper.enabled = false;
+          wallpaper.enabled = isDefaultWallpaper;
           workspaces.labels_only_when_occupied = true;
         };
       };
@@ -148,5 +192,9 @@ in
     hm.programs.zsh.initContent = mkIf enableFootZshIntegration /* zsh */ ''
       [ -f "${XDG_CACHE_HOME}/noctalia/terminal-sequences" ] && cat "${XDG_CACHE_HOME}/noctalia/terminal-sequences"
     '';
+
+    user.packages = with pkgs; [
+      gpu-screen-recorder # needed for screen recorder plugin
+    ];
   };
 }

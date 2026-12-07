@@ -23,6 +23,8 @@ let
     croc # Easily and securely send things from one computer to another
     playerctl # CLI for controlling media players that implement MPRIS
     curd # CLI to browse and play anime, see also ani-cli
+    # dumbpipe # Unix pipes between devices
+    # sendme # A tool to send files and directories
   ];
 
   tui = with pkgs; [
@@ -64,9 +66,9 @@ let
   ];
 
   ai = with pkgs; [
-    antigravity-cli # Google (agy)
+    # antigravity-cli # Google (agy)
     # claude-code # Anthropic
-    # codex # OpenAI
+    codex # OpenAI
     # herdr # Agent multiplexer
   ];
 
@@ -77,7 +79,7 @@ let
     # gptfdisk
     sshfs # mount drive over ssh
     # xfsdump # xfs snapshots
-    simple-mtpfs # mount phone easily
+    go-mtpfs # mount phone easily
     zfs-restore # trash-restore but for ZFS snapshots
     smartmontools # Tools for monitoring the health of hard drives
   ];

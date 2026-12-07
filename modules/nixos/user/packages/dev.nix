@@ -28,8 +28,8 @@ let
     # jdk17 # java 17
     nodejs # javascript
     pnpm # additional js package manager
-    lua
-    luarocks # lua package manager
+    # lua
+    # luarocks # lua package manager
     # guile # GNU scheme (lisp)
     # janet # embeddable lisp that looks cool
     # android-tools # adb, fastboot
@@ -54,7 +54,7 @@ let
     hyperfine # benchmarking tool
     poop # Performance Optimizer Observation Platform
     # gdb # gnu debugger
-    cloc # counts lines of code
+    cloc # counts lines of code, see also tokei
     strace # system call monitoring
     ltrace # library call monitoring
     lsof # list open files

@@ -52,9 +52,10 @@
     programs = {
       default = {
         # xdg.portal.name = "kde";
-        launcher.name = "walker";
-        desktopShell.name = "dms";
-        wallpaper.name = "wpaperd";
+
+        # launcher.name = "walker";
+        # desktopShell.name = "dms";
+        # wallpaper.name = "wpaperd";
       };
       dev.enable = true;
       gaming = {
@@ -66,7 +67,7 @@
       apps = {
         enable = true;
         teams.enable = true;
-        discord.enable = false; # crashes the whole computer, using flatpak instead
+        discord.package = pkgs.vesktop;
         # onlyoffice.enable = true;
       };
       browser = {
@@ -74,11 +75,12 @@
         chromium.package = pkgs.ungoogled-chromium;
       };
       terminal.foot.enable = true; # just in case ghostty doesn't work
-      editor.visual.zed.enable = true;
+      editor.zed.enable = true;
     };
 
     services = {
       arrpc.enable = true;
+      ollama.enable = true;
     };
   };
 }
