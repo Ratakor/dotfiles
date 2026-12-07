@@ -52,39 +52,19 @@ in
   ];
 
   mkDesktopShellProgram =
-    config: name:
-    {
-      values ? [ ],
-      optionPath ? [ (toCamelCase name) ],
-      ...
-    }@args:
-    let
-      prg = config.self.programs;
-    in
-    {
-      imports = [
-        (mkProgram config name (
-          {
-            nullable = true;
-            default = prg.default.desktopShell.name;
-            defaultText = literalExpression ''
-              config.self.programs.default.desktopShell.name
-            '';
-            redirectTo = "desktopShell";
-          }
-          // args
-          // {
-            inherit optionPath;
-            values = values ++ desktopShells;
-          }
-        ))
-      ];
-
-      config.assertions = map (shell: {
-        assertion = (getAttrFromPath optionPath prg).${shell}.enable -> prg.desktopShell.${shell}.enable;
-        message = "Desktop shell `${shell}` must be enabled to provide `${name}`.";
-      }) desktopShells;
-    };
+    config: name: args:
+    mkProgram config name (
+      args
+      // {
+        values = (args.values or [ ]) ++ desktopShells;
+        nullable = true;
+        default = config.self.programs.default.desktopShell.name;
+        defaultText = literalExpression ''
+          config.self.programs.default.desktopShell.name
+        '';
+        redirectTo = "desktopShell";
+      }
+    );
 
   mkVideoProgram =
     config: name: args:
