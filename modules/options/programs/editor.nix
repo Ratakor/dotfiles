@@ -24,6 +24,7 @@ in
         "visual"
       ];
       nullable = true;
+      default = null;
       hasPackage = true;
     })
   ];

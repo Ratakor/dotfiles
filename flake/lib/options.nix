@@ -1,6 +1,7 @@
 # TODO: documentation, also this is way overkill and idk i love and hate it
 { lib, self, ... }:
 let
+  inherit (builtins) mapAttrs;
   inherit (lib.attrsets)
     genAttrs
     getAttrFromPath
@@ -79,7 +80,7 @@ in
       # Whether default.${optionPath}.name is nullable
       nullable ? false,
       # Default value for default.${optionPath}.name
-      default ? null,
+      default,
       # Default text for default.${optionPath}.name
       defaultText ? null,
       # Whether to include default.${optionPath}.package
@@ -126,7 +127,7 @@ in
                   internal = true;
                 };
             }
-            // (builtins.mapAttrs (_name: mkCommandOption) commands)
+            // (mapAttrs (_name: mkCommandOption) commands)
             // extraDefaultOptions # should be fine to not recursive update
           );
         };

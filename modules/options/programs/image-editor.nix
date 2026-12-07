@@ -11,4 +11,5 @@ mkProgram config "image editor" {
     "pinta"
   ];
   nullable = true;
+  default = null;
 }
