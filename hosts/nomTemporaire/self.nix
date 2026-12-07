@@ -58,6 +58,7 @@
 
         desktopShell.name = "dms";
         wallpaper.name = "wpaperd";
+        nightLight.name = "gammastep";
       };
       dev.enable = true; # ?
       gaming = {

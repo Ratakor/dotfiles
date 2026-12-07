@@ -106,10 +106,9 @@ in
         lockscreen.blurred_desktop = true;
         notification.enable_daemon = dprg.notification.name == defaultName; # should we use prg?
         nightlight = {
-          # same config as gammastep and I'm think about prg.nightLight, the madness never ends
-          enabled = false;
-          temperature_day = 6000;
-          temperature_night = 3000;
+          enabled = dprg.nightLight.name == defaultName; # should we use prg?
+          temperature_day = dprg.nightLight.temperature.day;
+          temperature_night = dprg.nightLight.temperature.night;
         };
         osd.kinds = {
           media = false;

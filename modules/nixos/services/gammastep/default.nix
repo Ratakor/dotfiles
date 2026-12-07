@@ -4,15 +4,15 @@
 let
   inherit (lib.modules) mkIf;
 
-  cfg = config.self.services.gammastep;
+  prg = config.self.programs;
+  dprg = prg.default;
 in
 {
-  config = mkIf cfg.enable {
+  config = mkIf prg.nightLight.gammastep.enable {
     hm.services.gammastep = {
       enable = true;
       settings.general.fade = 0;
-      temperature.day = 6000;
-      temperature.night = 3000;
+      inherit (dprg.nightLight) temperature;
       inherit (config.location) provider latitude longitude;
     };
 

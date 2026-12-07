@@ -11,6 +11,8 @@ in
 
     librespot.enable = mkEnableOption "Librespot, Spotify playback daemon";
     arrpc.enable = mkEnableOption "arRPC, Discord RPC server";
-    ollama.enable = mkEnableOption "Ollama";
+    ollama.enable = mkEnableOption "Ollama, Run LLM locally";
+    swayidle.enable = mkEnableOption "swayidle, Idle manager";
+    kanshi.enable = mkEnableOption "Kanshi, Dynamic display configuration tool";
   };
 }

@@ -48,6 +48,7 @@ in
       # TODO: settings
       # handle `dprg.notification.name == defaultName` in settings
       # handle isDefaultWallpaper in settings
+      # handle `dprg.nightLight.name == defaultName` in settings
 
       plugins = {
         dankKDEConnect.enable = config.programs.kdeconnect.enable;
