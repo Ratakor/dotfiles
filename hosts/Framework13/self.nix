@@ -56,6 +56,7 @@ in
       apps = {
         enable = true;
         teams.enable = true;
+        discord.enable = false; # using flatpak instead since both discord & vesktop doesn't work
       };
       browser.tor-browser.enable = true;
       editor.zed.enable = true;
