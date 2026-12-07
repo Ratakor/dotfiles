@@ -34,8 +34,6 @@ in
           b.enable = mkEnableOption "b";
           c.enable = mkEnableOption "c";
         }
-
-    Originally included in the library as `mkEnableOptions`.
   */
   mkEnableOptions =
     values:
@@ -103,17 +101,20 @@ in
         // {
           default = setAttrByPath optionPath (
             {
-              name = mkOption {
-                type = (if nullable then nullOr else id) (enum values);
-                inherit default defaultText;
-                description = ''
-                  The default ${name} to use.
-                  This will automatically enable the corresponding program.
-                ''
-                + optionalString (redirectTo != null) ''
-                  Consider setting config.self.programs.default.${redirectTo}.name instead.
-                '';
-              };
+              name = mkOption (
+                {
+                  type = (if nullable then nullOr else id) (enum values);
+                  inherit default;
+                  description = ''
+                    The default ${name} to use.
+                    This will automatically enable the corresponding program.
+                  ''
+                  + optionalString (redirectTo != null) ''
+                    Consider setting config.self.programs.default.${redirectTo}.name instead.
+                  '';
+                }
+                // optionalAttrs (defaultText != null) { inherit defaultText; }
+              );
             }
             // optionalAttrs hasPackage {
               package =
