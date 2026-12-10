@@ -28,7 +28,7 @@ jobs:
             experimental-features = nix-command flakes pipe-operators
 
       - name: "Set up Cachix"
-        uses: cachix/cachix-action@v17
+        uses: cachix/cachix-action@v18
         with:
           name: ratakor
 
