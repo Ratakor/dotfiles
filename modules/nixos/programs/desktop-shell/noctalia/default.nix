@@ -104,7 +104,10 @@ in
           inherit (config.location) latitude longitude;
         };
         lockscreen.blurred_desktop = true;
-        notification.enable_daemon = dprg.notification.name == defaultName; # should we use prg?
+        notification = {
+          enable_daemon = dprg.notification.name == defaultName; # should we use prg?
+          group_by_app = false; # annoying with KDE Connect
+        };
         nightlight = {
           enabled = dprg.nightLight.name == defaultName; # should we use prg?
           temperature_day = dprg.nightLight.temperature.day;
