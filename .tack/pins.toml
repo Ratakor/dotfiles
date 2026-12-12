@@ -76,11 +76,6 @@ omit_inputs = [ "pre-commit" ]
 # crane
 # rust-overlay
 
-# A smooth, native Wayland file manager.
-# FIXME: remove once https://github.com/NixOS/nixpkgs/pull/589626 is merged
-[inputs.luciole]
-url = "github:noctalia-dev/luciole"
-
 # Any version of any nixpkgs package, from one flake input
 [inputs.multiverse]
 url = "github:fzakaria/nixpkgs-multiverse"
