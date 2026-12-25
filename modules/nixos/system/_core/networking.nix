@@ -12,7 +12,7 @@ in
     # https://github.com/StevenBlack/hosts
     stevenblack = {
       enable = true;
-      block = [ ]; # Additional flavors to block
+      block = mkDefault [ "porn" ]; # Additional blocklist extensions (fakenews, gambling, porn, social)
     };
 
     # Pick only one of the below networking options.
