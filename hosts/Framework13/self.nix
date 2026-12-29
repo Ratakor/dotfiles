@@ -60,6 +60,13 @@ in
       };
       browser.tor-browser.enable = false;
       editor.zed.enable = true;
+      windowManager.niri.extraConfig = /* kdl */ ''
+        input {
+          touch {
+            off
+          }
+        }
+      '';
     };
 
     services = {
