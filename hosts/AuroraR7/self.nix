@@ -54,7 +54,7 @@
         # xdg.portal.name = "kde";
 
         # launcher.name = "walker";
-        # desktopShell.name = "dms";
+        # desktopShell.name = "dux";
         # wallpaper.name = "wpaperd";
       };
       dev.enable = true;

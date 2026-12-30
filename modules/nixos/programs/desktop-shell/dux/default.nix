@@ -6,9 +6,11 @@
   ...
 }:
 let
+  inherit (lib.meta) getExe;
   inherit (lib.modules) mkIf;
 
-  defaultName = "dms";
+  defaultName = "dux";
+  call = "${getExe config.programs.dux-shell.package} ipc call";
 
   prg = config.self.programs;
   dprg = prg.default;
@@ -17,31 +19,31 @@ let
   isDefaultWallpaper = dprg.wallpaper.name == defaultName;
 in
 {
-  imports = [ sources.dms-plugin-registry.nixosModules.default ];
+  imports = [ sources.dux-plugin-registry.nixosModules.default ];
 
-  config = mkIf prg.desktopShell.dms.enable {
+  config = mkIf prg.desktopShell.${defaultName}.enable {
     self.programs.default = {
       statusBar = mkIf isDefaultBar {
-        toggle = "dms ipc call bar toggle index 0";
+        toggle = "${call} bar toggle index 0";
       };
       locker = mkIf (dprg.locker.name == defaultName) {
-        cmd = "dms ipc call lock lock";
+        cmd = "${call} lock lock";
       };
       powerMenu = mkIf (dprg.powerMenu.name == defaultName) {
-        cmd = "dms ipc call powermenu toggle";
+        cmd = "${call} powermenu toggle";
       };
       launcher = mkIf isDefaultLauncher {
-        cmd = "dms ipc call spotlight toggle";
-        emoji = "dms ipc call spotlight toggleQuery ':e '";
+        cmd = "${call} spotlight toggle";
+        emoji = "${call} spotlight toggleQuery ':e '";
       };
       wallpaper = mkIf isDefaultWallpaper {
-        nextRandom = "dms ipc call wallpaper next";
-        set = "dms ipc call wallpaper set";
-        get = "dms ipc call wallpaper get";
+        nextRandom = "${call} wallpaper next";
+        set = "${call} wallpaper set";
+        get = "${call} wallpaper get";
       };
     };
 
-    programs.dms-shell = {
+    programs.dux-shell = {
       enable = true;
       systemd.enable = isDefaultBar;
 

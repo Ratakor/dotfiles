@@ -26,7 +26,7 @@ in
     theme = {
       # let desktop shells handle the actual theming
       # for noctalia it is automatic via a template hook
-      # for dms it's a button to press in System App Theming
+      # for dux it's a button to press in System App Theming
       # for non-desktop shell users well idk diy
       name = "adw-gtk3";
       package = pkgs.adw-gtk3;

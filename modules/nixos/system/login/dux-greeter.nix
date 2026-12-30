@@ -6,7 +6,7 @@ let
   cfg = config.self.system.login;
 in
 {
-  services.displayManager.dms-greeter = mkIf (cfg.manager == "dms-greeter") {
+  services.displayManager.dux-greeter = mkIf (cfg.manager == "dux-greeter") {
     enable = true;
     configHome = config.user.home;
     compositor.name = dprg.windowManager.name;

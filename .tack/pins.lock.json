@@ -3,13 +3,12 @@
     "agenix": "github:ryantm/agenix",
     "curd": "github:Wraient/curd",
     "disko": "github:nix-community/disko",
-    "dms-plugin-registry": "github:AvengeMedia/dms-plugin-registry",
     "dove": "git+https://codeberg.org/celenity/Dove?ref=pages",
+    "dux-plugin-registry": "github:duxlabs-dev/dux-plugin-registry",
     "exiled-exchange-2": "https://github.com/Kvan7/Exiled-Exchange-2/releases/download/{tag}/Exiled-Exchange-2-{version}.AppImage",
     "helium": "github:amaanq/helium-flake",
     "home-manager": "github:nix-community/home-manager",
     "lanzaboote": "github:nix-community/lanzaboote",
-    "luciole": "github:noctalia-dev/luciole",
     "multiverse": "github:fzakaria/nixpkgs-multiverse",
     "ndg": "github:feel-co/ndg",
     "niri": "github:niri-wm/niri",
@@ -62,15 +61,6 @@
     "lastModified": 1796912355,
     "public": true
   },
-  "dms-plugin-registry": {
-    "type": "github",
-    "owner": "AvengeMedia",
-    "repo": "dms-plugin-registry",
-    "rev": "98ea240c303925c0f1f6803196f96512346cf67b",
-    "narHash": "sha256-TLSTzWwTvacfHVWPwA8XVeZ67MZrPF9v9OxnNpZUhuY=",
-    "lastModified": 1797080617,
-    "public": true
-  },
   "dove": {
     "type": "git",
     "url": "https://codeberg.org/celenity/Dove",
@@ -78,6 +68,15 @@
     "rev": "8016a2f68be770e0c70bb20ad5b749f11b9e3cea",
     "narHash": "sha256-5pVR2bc6mRGmuOYXJZ2HpwQXwJ1bT7PZcYuQfPoJFXw=",
     "lastModified": 1793496980
+  },
+  "dux-plugin-registry": {
+    "type": "github",
+    "owner": "duxlabs-dev",
+    "repo": "dux-plugin-registry",
+    "rev": "e329e8c754fe6abc4d8a51acf891c32ce2ff7c3d",
+    "narHash": "sha256-/JFXGPg5SwDd0vIKhfZ37jNd2ogRJpK76Up+p5/AAJ0=",
+    "lastModified": 1798555245,
+    "public": true
   },
   "exiled-exchange-2": {
     "type": "fixed",
@@ -112,15 +111,6 @@
     "rev": "69c7f74b872aae4f360bdd0050106e0fddfed7aa",
     "narHash": "sha256-Yb47Gb1KlSGsedQuAqdDz/NNr9goz9PI+uCBDybN9Cs=",
     "lastModified": 1794657966
-  },
-  "luciole": {
-    "type": "github",
-    "owner": "noctalia-dev",
-    "repo": "luciole",
-    "rev": "e0a3e9f2299df3ef8486020985b14a4d747eff97",
-    "narHash": "sha256-y3hRf9uJOp+hHrdAL2FgJc/sn0udlsAEGFI2jk1GF2E=",
-    "lastModified": 1797082450,
-    "public": true
   },
   "multiverse": {
     "type": "github",

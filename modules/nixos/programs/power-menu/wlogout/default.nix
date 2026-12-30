@@ -6,7 +6,7 @@
 # - Currently only issue is that gtk4 seems bugged with this nixos config
 #   that's why I'm still using wlogout.
 # ---
-# I switched to dms powermenu
+# I switched to desktop shell powermenu
 {
   config,
   lib,

@@ -9,7 +9,7 @@ in
 
     manager = mkOption {
       type = nullOr (enum [
-        "dms-greeter"
+        "dux-greeter"
         "gdm"
         "ly"
         "noctalia-greeter"

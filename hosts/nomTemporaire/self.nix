@@ -56,7 +56,7 @@
         locker.name = "glitchlock";
         mediaPlayer.name = "vlc";
 
-        desktopShell.name = "dms";
+        desktopShell.name = "dux";
         wallpaper.name = "wpaperd";
         nightLight.name = "gammastep";
       };

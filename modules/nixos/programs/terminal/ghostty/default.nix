@@ -35,7 +35,7 @@ in
         theme =
           if dprg.desktopShell.name == "noctalia" then
             "noctalia"
-          else if dprg.desktopShell.name == "dms" then
+          else if dprg.desktopShell.name == "dux" then
             "dankcolors"
           else
             "nix"; # defined below

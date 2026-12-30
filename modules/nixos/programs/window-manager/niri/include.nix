@@ -11,7 +11,7 @@ concatStringsSep "\n" [
   (optionalString prg.desktopShell.noctalia.enable /* kdl */ ''
     include optional=true "${XDG_CONFIG_HOME}/niri/noctalia.kdl"
   '')
-  (optionalString prg.desktopShell.dms.enable /* kdl */ ''
+  (optionalString prg.desktopShell.dux.enable /* kdl */ ''
     // include optional=true "${XDG_CONFIG_HOME}/dms/alttab.kdl"
     // include optional=true "${XDG_CONFIG_HOME}/dms/binds.kdl"
     include optional=true "${XDG_CONFIG_HOME}/dms/colors.kdl"

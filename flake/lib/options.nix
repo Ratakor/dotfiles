@@ -47,7 +47,7 @@ in
     });
 
   desktopShells = [
-    "dms"
+    "dux"
     "noctalia"
   ];
 
