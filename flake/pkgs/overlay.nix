@@ -41,7 +41,15 @@ let
         # niri-git = sources.niri.packages.${system}.default;
 
         # Run unpatched binaries on Nix/NixOS
-        nix-alien = sources.nix-alien.packages.${system}.default;
+        nix-alien = sources.nix-alien.packages.${system}.default.override {
+          python3 = pkgs.python3.override {
+            packageOverrides = pyFinal: pyPrev: {
+              # vaa still uses the legacy [tool.flit.metadata] table.
+              vaa = pyPrev.vaa.override { flit-core = pyFinal.flit-core_3; };
+              deal = pyPrev.deal.override { flit-core = pyFinal.flit-core_3; };
+            };
+          };
+        };
 
         # A tool that automatically maximizes the only window of a niri workspace
         oniri = sources.oniri.packages.${system}.default;

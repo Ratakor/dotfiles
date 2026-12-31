@@ -156,9 +156,10 @@
     "type": "github",
     "owner": "thiagokokada",
     "repo": "nix-alien",
-    "rev": "a9d3619774b7508f5d52baa09a4449a61b72c8bc",
-    "narHash": "sha256-i2IAZOKp1tEVOhPOl0OBx5gFi/gglJWJUCfwVs4k5es=",
-    "lastModified": 1794748314
+    "rev": "2311081fa41e4af13d942a5240f4a3cedc4f1db0",
+    "narHash": "sha256-+xKGJrMfnZoULnfLqq3a5jSpIb0C5g8hfizyvRV73/c=",
+    "lastModified": 1797383178,
+    "public": true
   },
   "nix-cachyos-kernel": {
     "type": "github",
