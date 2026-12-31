@@ -1,7 +1,7 @@
 { pkgs, ... }:
 {
   hm.programs.taskwarrior = {
-    enable = true;
+    enable = false;
     package = pkgs.taskwarrior3;
   };
   # TODO: look at taskwarrior-sync

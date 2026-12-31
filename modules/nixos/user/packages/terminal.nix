@@ -77,7 +77,7 @@ let
     # mtools # Utilities to access MS-DOS disks
     # libisoburn # xorriso
     # gptfdisk
-    sshfs # mount drive over ssh
+    # sshfs-fuse # mount drive over ssh
     # xfsdump # xfs snapshots
     go-mtpfs # mount phone easily
     zfs-restore # trash-restore but for ZFS snapshots

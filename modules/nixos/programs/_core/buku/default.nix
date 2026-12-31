@@ -2,7 +2,7 @@
 # https://github.com/jarun/buku
 { lib, pkgs, ... }:
 {
-  config = lib.mkIf true {
+  config = lib.mkIf false {
     user.packages = [ pkgs.buku ];
 
     # TODO: bukuserver
