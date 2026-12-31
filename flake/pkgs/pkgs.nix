@@ -22,6 +22,7 @@ let
     "antigravity-cli"
     "claude-code"
     "wowup-cf"
+    "archon"
 
     # chromium drm
     "widevine-cdm"
@@ -64,6 +65,11 @@ import sources.nixpkgs {
         pkgName = getName pkg;
       in
       warnIfNot (elem pkgName acknowledgedUnfreePackages) "Allowing unfree package: ${pkgName}" true;
+
+    # FIXME: remove once not needed anymore
+    permittedInsecurePackages = [
+      "awakened-poe-trade-3.30.103"
+    ];
 
     # Whether to allow unsupported systems.
     # See https://nixos.org/manual/nixpkgs/stable/#opt-allowUnsupportedSystem
