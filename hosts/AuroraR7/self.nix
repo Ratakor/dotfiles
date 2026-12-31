@@ -9,7 +9,7 @@
           name = "Microstep MSI MPG27CQ2 0x30304E37";
           width = 2560;
           height = 1440;
-          refreshRate = "119.998"; # 143.999 is broken
+          refreshRate = "59.998"; # "119.998" and 143.999 are broken
           variableRefreshRate = true;
           scale = 1.3;
         }
@@ -60,6 +60,8 @@
       dev.enable = true;
       gaming = {
         enable = true;
+        lutris.enable = true;
+        wow.enable = true;
         poe.enable = true;
         minecraft.enable = true;
         osu.enable = true;
@@ -71,8 +73,8 @@
         # onlyoffice.enable = true;
       };
       browser = {
-        tor-browser.enable = true;
-        chromium.package = pkgs.ungoogled-chromium;
+        tor-browser.enable = false;
+        # chromium.package = pkgs.ungoogled-chromium;
       };
       terminal.foot.enable = true; # just in case ghostty doesn't work
       editor.zed.enable = true;
@@ -80,7 +82,7 @@
 
     services = {
       arrpc.enable = true;
-      ollama.enable = true;
+      ollama.enable = false;
     };
   };
 }
