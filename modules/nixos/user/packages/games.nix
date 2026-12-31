@@ -22,8 +22,8 @@ let
 
   wow = with pkgs; [
     wowup-cf # World of Warcraft addon updater with CurseForge support
-    #warcraftlogsuploader # not in nixpkgs
-    #raiderio-client # not in nixpkgs
+    archon
+    # raiderio-client
   ];
 
   poe = with pkgs; [

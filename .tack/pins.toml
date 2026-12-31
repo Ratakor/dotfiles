@@ -155,6 +155,12 @@ url = "github:manic-systems/tack"
 [inputs.treefmt-nix]
 url = "github:numtide/treefmt-nix"
 
+# Warcraft Logs desktop client
+[inputs.archon]
+url = "https://github.com/RPGLogs/Uploaders-archon/releases/download/{tag}/archon-{tag}.AppImage"
+type = "fixed"
+tag = "v{version}"
+
 # CLI tool to restore files from ZFS snapshots
 [inputs.zfs-restore]
 url = "github:ratakor/zfs-restore"

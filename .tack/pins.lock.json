@@ -1,6 +1,7 @@
 {
   "$declared": {
     "agenix": "github:ryantm/agenix",
+    "archon": "https://github.com/RPGLogs/Uploaders-archon/releases/download/{tag}/archon-{tag}.AppImage",
     "curd": "github:Wraient/curd",
     "disko": "github:nix-community/disko",
     "dove": "git+https://codeberg.org/celenity/Dove?ref=pages",
@@ -39,6 +40,14 @@
       "outHash": "sha256-6lu6OwDCgCDX6BKUi6m4xeRJfkIjtVCckhahRzU9Glo="
     },
     "public": true
+  },
+  "archon": {
+    "type": "fixed",
+    "url": "https://github.com/RPGLogs/Uploaders-archon/releases/download/v9.7.121/archon-v9.7.121.AppImage",
+    "sha256": "sha256-qv3N3F/2MyfpRN2cWXIBtxgeovk+66qXrWeqO3aaZR4=",
+    "unpack": "file",
+    "tag": "v9.7.121",
+    "version": "9.7.121"
   },
   "curd": {
     "type": "github",
