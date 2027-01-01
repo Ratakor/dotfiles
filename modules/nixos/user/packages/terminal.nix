@@ -66,6 +66,7 @@ let
   ];
 
   ai = with pkgs; [
+    bubblewrap # unprivileged sandboxing tool (often needed by agents)
     # antigravity-cli # Google (agy)
     # claude-code # Anthropic
     codex # OpenAI
