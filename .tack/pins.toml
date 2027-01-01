@@ -13,6 +13,7 @@ recomposable = true
 # opt out per-input with exclude_follow
 [all_follow]
 nixpkgs = "nixpkgs"
+rust-overlay = "rust-overlay" # exode lanzaboote
 
 # input names dropped from every pin, and all their children
 # opt out per-input with keep_inputs
@@ -34,6 +35,12 @@ names = [ "flake-compat" ]
 [inputs.agenix]
 url = "github:ryantm/agenix"
 type = "fetch"
+
+# Warcraft Logs desktop client
+[inputs.archon]
+url = "https://github.com/RPGLogs/Uploaders-archon/releases/download/{tag}/archon-{tag}.AppImage"
+type = "fixed"
+tag = "v{version}"
 
 # Watch anime in cli with Anilist, MAL Integration and Discord RPC
 [inputs.curd]
@@ -61,6 +68,10 @@ url = "https://github.com/Kvan7/Exiled-Exchange-2/releases/download/{tag}/Exiled
 type = "fixed"
 tag = "v{version}"
 
+# zoxide but for editor instead of cd
+[inputs.exode]
+url = "github:ratakor/exode"
+
 # Nix flake for the Helium browser
 [inputs.helium]
 url = "github:amaanq/helium-flake"
@@ -74,7 +85,6 @@ url = "github:nix-community/home-manager"
 url = "github:nix-community/lanzaboote"
 omit_inputs = [ "pre-commit" ]
 # crane
-# rust-overlay
 
 # Any version of any nixpkgs package, from one flake input
 [inputs.multiverse]
@@ -154,12 +164,6 @@ url = "github:manic-systems/tack"
 # Formatter multiplexer, configured in nix
 [inputs.treefmt-nix]
 url = "github:numtide/treefmt-nix"
-
-# Warcraft Logs desktop client
-[inputs.archon]
-url = "https://github.com/RPGLogs/Uploaders-archon/releases/download/{tag}/archon-{tag}.AppImage"
-type = "fixed"
-tag = "v{version}"
 
 # CLI tool to restore files from ZFS snapshots
 [inputs.zfs-restore]

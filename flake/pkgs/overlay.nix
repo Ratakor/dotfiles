@@ -32,6 +32,9 @@ let
         # Declarative disk partitioning and formatting using nix
         inherit (sources.disko.packages.${system}) disko disko-install;
 
+        # zoxide but for editor instead of cd
+        exode = sources.exode.packages.${system}.default;
+
         # Network Printer
         network-printer = pkgs.callPackage "${sources.np}/nix/package.nix" {
           xcb-util-cursor = pkgs.libxcb-cursor;

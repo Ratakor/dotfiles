@@ -129,6 +129,7 @@ let
     # ipcalc # simple IP network calculator
     # lxc # Userspace tools for Linux Containers, a lightweight virtualization system
     # dnsmasq #  Integrated DNS, DHCP and TFTP server for small networks
+    exode # Open files by name using your editor history
   ];
 in
 {

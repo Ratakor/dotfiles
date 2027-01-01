@@ -57,7 +57,7 @@ in
     cac = "cd ${XDG_CACHE_HOME}";
 
     # shorter name and basic stuff changed
-    e = EDITOR;
+    e = "exode"; # previously `EDITOR`, see what exode is in sources
     se = "sudoedit";
     sudo = "sudo "; # allows to run aliases with sudo
     ":q" = "exit";

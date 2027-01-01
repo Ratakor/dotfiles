@@ -7,6 +7,7 @@
     "dove": "git+https://codeberg.org/celenity/Dove?ref=pages",
     "dux-plugin-registry": "github:duxlabs-dev/dux-plugin-registry",
     "exiled-exchange-2": "https://github.com/Kvan7/Exiled-Exchange-2/releases/download/{tag}/Exiled-Exchange-2-{version}.AppImage",
+    "exode": "github:ratakor/exode",
     "helium": "github:amaanq/helium-flake",
     "home-manager": "github:nix-community/home-manager",
     "lanzaboote": "github:nix-community/lanzaboote",
@@ -94,6 +95,15 @@
     "unpack": "file",
     "tag": "v0.16.5",
     "version": "0.16.5"
+  },
+  "exode": {
+    "type": "github",
+    "owner": "ratakor",
+    "repo": "exode",
+    "rev": "a145a47f766b41852dda5b22fe4e2d0ae64bf61b",
+    "narHash": "sha256-f/MH1gY+2re99EauiO9XlrehRWI1+xme+OooJvxhIFc=",
+    "lastModified": 1798839684,
+    "public": true
   },
   "helium": {
     "type": "github",
@@ -262,6 +272,14 @@
     "rev": "8cdbbacae65438081ae0d9677c421c819dbe91a9",
     "narHash": "sha256-WyQgIxtIl8siGhcz2NSqmRJ0Rd7k9TVOIgHG9L2LU5w=",
     "lastModified": 1793490902
+  },
+  "rust-overlay": {
+    "type": "github",
+    "owner": "oxalica",
+    "repo": "rust-overlay",
+    "rev": "102d365c8b4fbe728b5d5342f0bcc4921334281e",
+    "narHash": "sha256-OpOk2dqaEnvuQvfkliyimpQR9G92/fgjDtetSJdUW6M=",
+    "lastModified": 1798795950
   },
   "tack": {
     "type": "github",
