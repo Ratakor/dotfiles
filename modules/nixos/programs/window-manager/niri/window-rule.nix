@@ -81,6 +81,7 @@ in
     ${open-on-primary-monitor}
     open-fullscreen true
     variable-refresh-rate true
+    offscreen-fps 5
     // open-on-workspace "gaming"
     /*
     open-floating true
@@ -95,5 +96,13 @@ in
     open-floating true
     open-focused false
     ${no-border}
+  }
+
+  // settings offscreen-fps prevent game from haning when in background and using vsync
+  // https://niri-wm.github.io/niri/Configuration%3A-Window-Rules.html#offscreen-fps
+  window-rule {
+    match app-id="wow.exe"
+
+    offscreen-fps 5
   }
 ''
